@@ -18,6 +18,7 @@ export function SiteNav({ portfolio = false }) {
         ) : (
           <>
             <a href="#meaning">Our meaning</a>
+            <a href="#products">Products</a>
             <a href="#contact">Contact</a>
             <a href="/portfolio">Portfolio</a>
           </>

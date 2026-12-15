@@ -304,7 +304,7 @@
     background:var(--paper-dim);
     border:1px solid var(--line);
     border-radius:5px;
-    color:var(--ink-soft);
+    color:var(--paper);
   }
   .thumb{
     width:100%;
@@ -331,11 +331,11 @@
   .commit-link{
     font-family:var(--mono);
     font-size:13px;
-    color:var(--accent);
+    color:var(--ink-soft);
     text-decoration:none;
     border-bottom:1px solid transparent;
   }
-  .commit-link:hover{ border-bottom-color:var(--accent); }
+  .commit-link:hover{ border-bottom-color:var(--ink-soft); }
   .projects-layout{
     display:grid;
     grid-template-columns:auto 1fr;
@@ -486,7 +486,7 @@
       <article class="commit">
         <div class="commit-meta">
           <span class="hash">#project-01</span>
-          <span class="status wip">in progress</span>
+          <span class="status live">Finished</span>
         </div>
         <h3>Tsakani Holidays webpage</h3>
         <div class="thumb"><img src="src/Screenshot 2026-08-28 140402.png" alt="Tsakani Holidays webpage screenshot"></div>
@@ -497,7 +497,7 @@
       <article class="commit">
         <div class="commit-meta">
           <span class="hash">#project-02</span>
-          <span class="status wip">Finished</span>
+          <span class="status live">Finished</span>
         </div>
         <h3>Popkoor sing4you webpage</h3>
         <div class="thumb">
@@ -505,6 +505,20 @@
         </div>
         <p></p>
         <div class="stack"></div>
+      </article>
+
+      <article class="commit">
+        <div class="commit-meta">
+          <span class="hash">#project-03</span>
+          <span class="status wip">in progress</span>
+        </div>
+        <h3>Yelesion Finance tracker</h3>
+        <div class="thumb">
+          <img src="/yelesion-finance.png" alt="Yelesion Finance login screen">
+        </div>
+        <p>A finance dashboard for tracking income and spending, with secure sign-in, category charts and a month-by-month spending overview.</p>
+        <div class="stack"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>JavaScript</span></div>
+        <a class="commit-link" href="https://github.com/HugoC-2006/Finance-Yelesion" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
       </article>
 
       </div>

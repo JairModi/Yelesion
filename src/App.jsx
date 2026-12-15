@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 // Import the CSS file that styles this component
 import "./pages/App.css";
+import { products } from "./models/productsModel";
+import { ProductCard } from "./components/ProductCard";
 
 function Reveal({ children, className = "", delay = 0, id }) {
   const [visible, setVisible] = useState(false);
@@ -74,6 +76,8 @@ function SiteNav({ portfolio = false }) {
           <>
             {/* Link to scroll to the "Our meaning" section */}
             <a href="#meaning">Our meaning</a>
+            {/* Link to scroll to the "Products" section */}
+            <a href="#products">Products</a>
             {/* Link to scroll to the "Contact" section */}
             <a href="#contact">Contact</a>
             {/* Link to go to the portfolio page */}
@@ -240,9 +244,51 @@ function App() {
           </p>
         </div>
       </Reveal>
-      <Reveal className="contact" delay="2" id="contact">
+      <Reveal className="products" delay="2" id="products">
+        {/* Section number, title and intro */}
+        <div className="products-heading">
+          <p className="section-index">02 / What we build</p>
+          <h2>
+            Our
+            <br />
+            <span>products.</span>
+          </h2>
+        </div>
+        {/* One card per product, driven by src/models/productsModel.js */}
+        <div className="product-grid">
+          {products.map((product) => (
+            <ProductCard product={product} key={product.name}>
+              {product.image ? (
+                <div
+                  className={`product-thumb${product.imageFit === "contain" ? " product-thumb--contain" : ""}`}
+                >
+                  <img src={product.image} alt={product.imageAlt} />
+                </div>
+              ) : (
+                <div
+                  className="product-thumb product-thumb--placeholder"
+                  aria-hidden="true"
+                >
+                  <span>{product.name}</span>
+                </div>
+              )}
+              <div className="product-body">
+                <p className="product-tag">{product.tag}</p>
+                <h3>{product.name}</h3>
+                <p>{product.description}</p>
+                <ul className="product-stack">
+                  {product.stack.map((tech) => (
+                    <li key={tech}>{tech}</li>
+                  ))}
+                </ul>
+              </div>
+            </ProductCard>
+          ))}
+        </div>
+      </Reveal>
+      <Reveal className="contact" delay="3" id="contact">
         {/* Section number and title */}
-        <p className="section-index">02 / Let’s move forward</p>
+        <p className="section-index">03 / Let’s move forward</p>
         {/* Section heading */}
         <h2>
           Have an idea

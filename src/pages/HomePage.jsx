@@ -6,6 +6,8 @@ import { Reveal } from "../components/Reveal";
 import { SiteNav } from "../components/SiteNav";
 import { ContactForm } from "../components/ContactForm";
 import { useContactForm } from "../hooks/useContactForm";
+import { products } from "../models/productsModel";
+import { ProductCard } from "../components/ProductCard";
 
 export function HomePage() {
   const contactForm = useContactForm();
@@ -70,8 +72,48 @@ export function HomePage() {
           </p>
         </div>
       </Reveal>
-      <Reveal className="contact" delay="2" id="contact">
-        <p className="section-index">02 / Let’s move forward</p>
+      <Reveal className="products" delay="2" id="products">
+        <div className="products-heading">
+          <p className="section-index">02 / What we build</p>
+          <h2>
+            Our
+            <br />
+            <span>products.</span>
+          </h2>
+        </div>
+        <div className="product-grid">
+          {products.map((product) => (
+            <ProductCard product={product} key={product.name}>
+              {product.image ? (
+                <div
+                  className={`product-thumb${product.imageFit === "contain" ? " product-thumb--contain" : ""}`}
+                >
+                  <img src={product.image} alt={product.imageAlt} />
+                </div>
+              ) : (
+                <div
+                  className="product-thumb product-thumb--placeholder"
+                  aria-hidden="true"
+                >
+                  <span>{product.name}</span>
+                </div>
+              )}
+              <div className="product-body">
+                <p className="product-tag">{product.tag}</p>
+                <h3>{product.name}</h3>
+                <p>{product.description}</p>
+                <ul className="product-stack">
+                  {product.stack.map((tech) => (
+                    <li key={tech}>{tech}</li>
+                  ))}
+                </ul>
+              </div>
+            </ProductCard>
+          ))}
+        </div>
+      </Reveal>
+      <Reveal className="contact" delay="3" id="contact">
+        <p className="section-index">03 / Let’s move forward</p>
         <h2>
           Have an idea
           <br />
